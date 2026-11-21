@@ -31,17 +31,6 @@ void main_mainLoop(Platform *platform) {
 		gfx_render(platform, &appState, event);
 
 		if (appState.shutdownReady) break;
-		/*
-		Exit logic is as follows:
-		-Wait for exit command
-		-Send Machine shutdown message
-		
-		On machine restart:
-		-Kick off this program
-
-		When attempting to tab out:
-		-Force focus back onto this application
-		*/
 	}
 }
 

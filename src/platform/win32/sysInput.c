@@ -1,5 +1,10 @@
+#include "../global.h"
+#include "../core/appState.h"
+#include "platformKeyMap.h"
 #include "../sysInput.h"
 
-static PlatformKey platformKey_FromWin32(WPARAM vkCode) {
+PlatformEvent sysInput_pollEvent(Platform *platform) {
+    PlatformEvent platEvent;
+
     
 }
