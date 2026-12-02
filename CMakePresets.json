@@ -1,0 +1,10 @@
+{
+    "version": 3,
+    "configurePresets": [
+        {
+            "name": "mingw",
+            "generator": "MinGW Makefiles",
+            "binaryDir": "${sourceDir}/build"
+        }
+    ]
+}
