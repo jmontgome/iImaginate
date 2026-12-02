@@ -1,5 +1,6 @@
 #include "../gfx.h"
 #include "platformInternal.h"
+#include "../../ui/ui_screens.h"
 
 #define WINDOW_WIDTH 800
 #define WINDOW_HEIGHT 600
@@ -52,18 +53,11 @@ void gfx_render(Platform *platform, AppState *appState,
 		//Figure out what stage we're on and make its UI elements
 		if (appState->uiStage == HOME) {
 			printf("Home screen...\n");
-			Button *button = ui_createButton(20, 20, 1, 150, 40, "Welcome!");
-
-			appState->uiElements.buttons[0] = button;
-			appState->uiElements.buttonCount = 1;
+			home_draw(appState);
 		}
-
-		if (appState-> uiStage == GAME_LIBRARY) {
+		else if (appState->uiStage == GAME_LIBRARY) {
 			printf("Game library...\n");
-			Button *button = ui_createButton(20, 20, 1, 150, 40, "Play a Game!");
-
-			appState->uiElements.buttons[0] = button;
-			appState->uiElements.buttonCount = 1;
+			gamelibrary_draw(appState);
 		}
 		internalRedraw = 1;
 	}

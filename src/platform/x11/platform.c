@@ -1,4 +1,5 @@
 #include "platformInternal.h"
+
 #include "../gfx.h"
 
 Platform *platform_create(void) {
