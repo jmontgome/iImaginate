@@ -4,11 +4,14 @@
 
 PlatformEvent sysInput_pollEvent(Platform *platform) {
     MSG msg;
-    GetMessage(&msg, NULL, 0, 0);
-    TranslateMessage(&msg);
-    DispatchMessage(&msg);
+    if (PeekMessage(&msg, NULL, 0, 0, PM_REMOVE)) {
+        TranslateMessage(&msg);
+        DispatchMessage(&msg);
+        return platform->pendingEvent;
+    }
 
-    return platform->pendingEvent;
+    PlatformEvent none = { .type = PLATFORM_EVENT_NONE };
+    return none;
 }
 
 LRESULT CALLBACK platform_wndProc(HWND hwnd, UINT msg, WPARAM wParam,

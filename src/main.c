@@ -3,6 +3,8 @@
 #include "platform/platform.h"
 #include "platform/sysInput.h"
 #include "core/appState.h"
+#include "platform/time.h"
+#include "core/timer.h"
 #include "ui/ui.h"
 
 #define FAILURE_EXIT_CODE 1
@@ -25,12 +27,20 @@ void main_setup(int argc, char *argv[]) {
 void main_mainLoop(Platform *platform) {
 	PlatformEvent event;
 
+	u64 targetFrameMicros = 16667;
 	while (1) {
+		u64 frameDeadline = timer_setDeadline(targetFrameMicros);
+
 		event = sysInput_pollEvent(platform);
 		inputWrapper_processEvent(event, &appState);
 		gfx_render(platform, &appState, event);
 
 		if (appState.shutdownReady) break;
+
+		s64 remainingMicrosThisFrame = timer_remainingMicros(frameDeadline);
+		if (remainingMicrosThisFrame > 0) {
+			time_sleepMs(remainingMicrosThisFrame / 1000);
+		}
 	}
 }
 
