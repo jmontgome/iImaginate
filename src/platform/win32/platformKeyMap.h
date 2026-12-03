@@ -16,6 +16,16 @@ static PlatformKey PlatformKey_FromWin(WPARAM vkCode) {
             return PLATFORM_KEY_1;
         case 0x32:
             return PLATFORM_KEY_2;
+        case VK_LEFT:
+            return PLATFORM_KEY_ARROW_LEFT;
+        case VK_RIGHT:
+            return PLATFORM_KEY_ARROW_RIGHT;
+        case VK_UP:
+            return PLATFORM_KEY_ARROW_UP;
+        case VK_DOWN:
+            return PLATFORM_KEY_ARROW_DOWN;
+        case VK_RETURN:
+            return PLATFORM_KEY_ENTER;
         default:
             return PLATFORM_KEY_UNKNOWN;
     }

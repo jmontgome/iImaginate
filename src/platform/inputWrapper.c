@@ -19,6 +19,8 @@ void inputWrapper_processEvent(PlatformEvent event, AppState *appState) {
                 appState_changeUiStage(appState, GAME_LIBRARY);
                 break;
             }
+            default:
+                printf("Key: %d\n", event.key);
         }
     }
 }

@@ -61,13 +61,15 @@ void gfx_render(Platform *platform, AppState *appState,
         GetClientRect(platform->hwnd, &rect);
         FillRect(hdc, &rect, (HBRUSH)(COLOR_WINDOW + 1));
 
-        for (int i = 0; i < appState->uiElements.buttonCount; i++) {
-            Button *button = appState->uiElements.buttons[i];
-            Rectangle(hdc, button->x, button->y,
-                button->x + button->width,
-                button->y + button->height);
-            TextOut(hdc, button->x + 10, button->y + (button->height / 2) + 5,
-                button->textLabel, strLen(button->textLabel));
+        for (int row = 0; row < MAX_ROWS; row++) {
+            for (int col = 0; col < MAX_COLS; col++) {
+                Button *button = appState->uiElements.buttons[row][col];
+                Rectangle(hdc, button->x, button->y,
+                    button->x + button->width,
+                    button->y + button->height);
+                TextOut(hdc, button->x + 10, button->y + (button->height / 2) + 5,
+                    button->textLabel, strLen(button->textLabel));
+            }
         }
 
         ReleaseDC(platform->hwnd, hdc);
